@@ -1,0 +1,36 @@
+import heapq
+
+graph = {
+    'A': [('B', 4), ('C', 3)],
+    'B': [('F', 5), ('E', 12)],
+    'C': [('E', 10), ('D', 7)],
+    'D': [('E', 2)],
+    'E': [('G', 5)],
+    'F': [('G', 16)],
+
+    'G': []
+}
+
+h = {
+    'A': 14,
+    'B': 11,
+    'C': 12,
+    'D': 18,
+    'E': 9,
+    'F': 14,
+    'G': 0
+}
+
+def astar(start, goal):
+    pq = [(h[start], 0, start, [start])]
+    while pq:
+        f, g, node, path = heapq.heappop(pq)
+        if node == goal:
+            return path, g
+        for neigh, cost in graph[node]:
+            g2 = g + cost
+            f2 = g2 + h[neigh]
+            heapq.heappush(pq, (f2, g2, neigh, path + [neigh]))
+
+path, cost = astar('A', 'G')
+print("Path:", path, "Cost:", cost)
