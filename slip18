@@ -1,0 +1,75 @@
+import heapq
+
+room_w = 10
+room_h = 10
+
+objects = [
+    ("Rect1", 4, 2),
+    ("Rect2", 4, 2),
+    ("Rect3", 3, 2),
+    ("Rect4", 3, 2),
+    ("Rect5", 5, 2),
+    ("Sq1", 2, 2),
+    ("Sq2", 2, 2),
+    ("Sq3", 2, 2),
+    ("Sq4", 2, 2)
+]
+
+def can_place(grid, x, y, w, h):
+    if x + w > room_w or y + h > room_h:
+        return False
+    for i in range(y, y + h):
+        for j in range(x, x + w):
+            if grid[i][j] != '.':
+                return False
+    return True
+
+def place(grid, x, y, w, h, label):
+    new_grid = [row[:] for row in grid]
+    for i in range(y, y + h):
+        for j in range(x, x + w):
+            new_grid[i][j] = label[0]
+    return new_grid
+
+def heuristic(index):
+    remaining_area = sum(objects[i][1] * objects[i][2] for i in
+range(index, len(objects)))
+    return remaining_area
+
+def astar_arrange():
+    start_grid = [['.' for _ in range(room_w)] for _ in range(room_h)]
+    pq = [(heuristic(0), 0, 0, start_grid, [])]
+
+   while pq:
+       f, g, idx, grid, placements = heapq.heappop(pq)
+       if idx == len(objects):
+
+           return grid, placements
+
+        name, w, h = objects[idx]
+        placed = False
+        for y in range(room_h):
+            for x in range(room_w):
+                if can_place(grid, x, y, w, h):
+                    new_grid = place(grid, x, y, w, h, name)
+                    new_g = g + (w * h)
+                    new_f = new_g + heuristic(idx + 1)
+                    heapq.heappush(pq, (new_f, new_g, idx + 1,
+new_grid, placements + [(name, x, y, w, h)]))
+                    placed = True
+                    break
+            if placed:
+                break
+
+   return None, None
+
+final_grid, result = astar_arrange()
+if result:
+    print("Object Placements (Name, X, Y, Width, Height):")
+    for item in result:
+        print(item)
+    print("\nRoom Layout:")
+    for row in final_grid:
+        print(" ".join(row))
+else:
+    print("Could not fit all objects in the room.")
