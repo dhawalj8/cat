@@ -1,0 +1,40 @@
+from collections import deque
+def water_jug_path(cap1, cap2, target):
+    start = (0, 0)
+    queue = deque([start])
+    visited = set([start])
+    parent = {start: None}
+    action = {start: "Start"}
+
+   while queue:
+       x, y = queue.popleft()
+       if y == target:
+           path = []
+           node = (x, y)
+           while node is not None:
+               path.append((node, action[node]))
+               node = parent[node]
+           path.reverse()
+           print("\nStep-by-step solution:")
+           for step, (state, act) in enumerate(path):
+               print(f"Step {step}: {act} -> {state}")
+           return True
+        next_moves = [
+            ((cap1, y), "Fill Jug1"),
+            ((x, cap2), "Fill Jug2"),
+            ((0, y), "Empty Jug1"),
+            ((x, 0), "Empty Jug2"),
+            ((x - min(x, cap2 - y), y + min(x, cap2 - y)), "Pour Jug1
+-> Jug2"),
+            ((x + min(y, cap1 - x), y - min(y, cap1 - x)), "Pour Jug2
+-> Jug1")]
+       for state, act in next_moves:
+           if state not in visited:
+               visited.add(state)
+               parent[state] = (x, y)
+               action[state] = act
+               queue.append(state)
+   print("No solution possible")
+   return False
+cap1, cap2, target = 5, 7, 4
+water_jug_path(cap1, cap2, target)
