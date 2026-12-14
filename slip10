@@ -1,0 +1,24 @@
+import random
+def simple_chatbot():
+    print("Hello! I am a simple chatbot. Type 'exit' to end the
+chatbot")
+    while True:
+        user_input = input("You: ")
+        if user_input.lower() == 'exit':
+            print("Goodbye!")
+            break
+        if "hello" in user_input.lower():
+            print("Chatbot: Hi there!")
+        elif "how are you" in user_input.lower():
+            print("Chatbot: I am just a program, but I am doing well.
+Thanks for asking!")
+        elif "what is your name" in user_input.lower():
+           print("Chatbot: My name is Chatbot. Nice to meet you!")
+       else:
+           responses = ["I don't understand your language",
+                        "Tell me more",
+                        "How can I explain?"]
+           random_response = random.choice(responses)
+           print(f"Chatbot: {random_response}")
+if __name__ == "__main__":
+    simple_chatbot()
